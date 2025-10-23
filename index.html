@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elpriser Sverige</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>Elpriser Sverige</h1>
+                    <p class="subtitle">Alla priser i öre/kWh</p>
+                </div>
+                <div class="header-controls">
+                    <div class="area-selector">
+                        <select id="areaSelect" class="area-dropdown">
+                            <option value="SE1">SE1 - Luleå</option>
+                            <option value="SE2">SE2 - Sundsvall</option>
+                            <option value="SE3" selected>SE3 - Stockholm</option>
+                            <option value="SE4">SE4 - Malmö</option>
+                        </select>
+                    </div>
+                    <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode">🌙</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner hidden">
+            <div class="spinner"></div>
+            <p>Hämtar elpriser...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message hidden">
+            <p id="errorText"></p>
+            <button onclick="location.reload()">Försök igen</button>
+        </div>
+
+        <!-- Main Content -->
+        <main id="mainContent" class="main-content hidden">
+            <!-- Hourly Price Scroller -->
+            <section class="price-scroller-section">
+                <h2>Timpriser</h2>
+                <div class="price-scroller" id="priceScroller">
+                    <!-- Price cards will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Price Chart -->
+            <section class="chart-section">
+                <h2>Pristrend</h2>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Summary Statistics -->
+            <section class="summary-section">
+                <div class="summary-card">
+                    <h3>Lägsta</h3>
+                    <p class="summary-value" id="minPrice">-</p>
+                    <span class="summary-unit">öre/kWh</span>
+                </div>
+                <div class="summary-card">
+                    <h3>Medel</h3>
+                    <p class="summary-value" id="avgPrice">-</p>
+                    <span class="summary-unit">öre/kWh</span>
+                </div>
+                <div class="summary-card">
+                    <h3>Högsta</h3>
+                    <p class="summary-value" id="maxPrice">-</p>
+                    <span class="summary-unit">öre/kWh</span>
+                </div>
+            </section>
+
+            <!-- Attribution -->
+            <footer class="footer">
+                <p>Elpriser tillhandahålls av <a href="https://www.elprisetjustnu.se" target="_blank">Elpriset just
+                        nu.se</a></p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
